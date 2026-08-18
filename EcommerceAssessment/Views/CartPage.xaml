@@ -48,7 +48,14 @@
                                     <BoxView WidthRequest="2" Color="#0099FF" />
                                     <VerticalStackLayout>
                                         <Label Text="Order" FontSize="10" TextColor="Gray" />
-                                        <Label Text="{Binding Quantity, StringFormat='{}{0} UNIT >'}" FontSize="12" FontAttributes="Bold" TextColor="Black" />
+                                        <Label FontSize="12" FontAttributes="Bold" TextColor="Black" >
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Quantity}"></Span>
+                                                    <Span Text="{Binding SelectedUOM, StringFormat=' {0} >'}"></Span>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
                                     </VerticalStackLayout>
                                 </HorizontalStackLayout>
 
